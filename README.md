@@ -3,7 +3,7 @@
 A long-only mean-reversion trading bot for CBBTC on 1-minute bars, written
 for the bars replay protocol. It keeps a rolling window of the last 60
 closes and watches how far the current close sits from that window's mean.
-When price stretches at least 0.80% below its own 60-minute mean, the bot
+When price stretches at least 0.35% below its own 60-minute mean, the bot
 treats the move as an overextended dip and buys with 90% of the cash on
 hand. It then holds until the reversion plays out or a safety exit fires.
 
@@ -24,9 +24,9 @@ re-issued while the position remains open.
 ## Parameters
 
 - Window: 60 closes (1 hour of 1-minute bars) for the rolling mean
-- Entry deviation: at or below -80 bps versus the mean (-0.80%)
+- Entry deviation: at or below -35 bps versus the mean (-0.35%)
 - Exit deviation: at or above +50 bps versus the mean (+0.50%)
-- Stop-loss: at or below -250 bps versus the entry price (-2.50%)
+- Stop-loss: at or below -200 bps versus the entry price (-2.00%)
 - Maximum hold: 240 minutes from the entry bar
 - Position size: 90% of available cash per entry
 - Slippage tolerance: 100 bps on both buys and sells

@@ -1,7 +1,7 @@
 // DipReel R3 — long-only mean-reversion bot for the make.fun bars replay.
 //
 // Idea: on 1-minute closes of CBBTC, wait until price stretches at least
-// 0.80% below its own 60-minute mean, buy with most of the cash on hand,
+// 0.35% below its own 60-minute mean, buy with most of the cash on hand,
 // then sell the whole position once price reverts (+0.50% above the mean),
 // a stop-loss trips, or the trade has been open too long.
 //
@@ -18,11 +18,11 @@ import { runBars } from './vendor/makefun-bars.ts';
 const SYMBOL = 'CBBTC';
 
 const WINDOW = 60; // closes kept for the rolling mean (minutes)
-const ENTRY_DEV_BPS = -80; // enter when close is >= 0.80% below the mean:
+const ENTRY_DEV_BPS = -35; // enter when close is >= 0.35% below the mean:
 // deep enough to skip ordinary noise, shallow enough to still catch dips
 const EXIT_DEV_BPS = 50; // exit when close is >= 0.50% above the mean:
 // bank the reversion rather than waiting for a full round trip
-const STOP_LOSS_BPS = -250; // exit when price is 2.50% below entry price:
+const STOP_LOSS_BPS = -200; // exit when price is 2.00% below entry price:
 // wide enough to ride out a wick, tight enough to cap a failed dip
 const MAX_HOLD_MINUTES = 240; // exit after 4 hours in a trade, whatever happens
 const BUY_FRACTION_NUM = 90n; // spend 90% of available cash per entry
