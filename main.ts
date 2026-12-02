@@ -25,7 +25,8 @@ const EXIT_DEV_BPS = 50; // exit when close is >= 0.50% above the mean:
 const STOP_LOSS_BPS = -200; // exit when price is 2.00% below entry price:
 // wide enough to ride out a wick, tight enough to cap a failed dip
 const MAX_HOLD_MINUTES = 240; // exit after 4 hours in a trade, whatever happens
-const BUY_FRACTION_NUM = 90n; // spend 90% of available cash per entry
+const BUY_FRACTION_NUM = 50n; // spend 50% of available cash per entry: the
+// cbBTC pool is shallow, so a smaller order pays less price impact per fill
 const BUY_FRACTION_DEN = 100n;
 const MAX_SLIPPAGE_BPS = 100; // tolerate up to 1% slippage on fills
 const DRAWDOWN_LIMIT = 0.12; // guard trips at a 12% fall from peak equity
