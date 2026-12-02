@@ -36,7 +36,9 @@ const DRAWDOWN_LIMIT = 0.12; // guard trips at a 12% fall from peak equity
 
 const closes: number[] = []; // rolling window of recent closes, oldest first
 let entryPrice = 0; // float close at which the current entry was decided
-let entryTime = 0; // batch.t of the entry bar (falls back to barCount)
+let entryTime = 0; // batch.t of the entry bar (kept for reference)
+let entryBar = 0; // barCount at the entry bar: hold time is measured in bars,
+  // never in bar.t units (t is a unix timestamp, not a minute counter)
 let barCount = 0; // number of batches that carried a CBBTC bar
 let peakEquity = 0; // highest equity (cash + position value) seen so far
 let guardTripped = false; // once true, no new entries for the rest of the run
@@ -129,7 +131,7 @@ async function onBatch(state: any, batch: any): Promise<any[]> {
 
     // 3) Max hold: the trade has been open long enough; mean reversion
     //    that has not happened by now is not coming on this trade.
-    if (now - entryTime >= MAX_HOLD_MINUTES) shouldExit = true;
+    if (barCount - entryBar >= MAX_HOLD_MINUTES) shouldExit = true;
 
     if (shouldExit) {
       orders.push({
@@ -150,6 +152,7 @@ async function onBatch(state: any, batch: any): Promise<any[]> {
   if (entryPrice !== 0) {
     entryPrice = 0;
     entryTime = 0;
+    entryBar = 0;
   }
 
   // Flat, window full, price stretched below its mean, guard not tripped.
@@ -159,6 +162,7 @@ async function onBatch(state: any, batch: any): Promise<any[]> {
     if (notional > 0n) {
       entryPrice = price;
       entryTime = now;
+      entryBar = barCount;
       orders.push({
         side: 'buy',
         symbol: SYMBOL,

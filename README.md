@@ -9,7 +9,7 @@ hand. It then holds until the reversion plays out or a safety exit fires.
 
 Exits close the whole position. The primary exit is the reversion itself:
 once the close is back at least 0.50% above the mean, the trade is done. A
-stop-loss cuts the trade if price falls 2.50% below the entry price, and a
+stop-loss cuts the trade if price falls 2.00% below the entry price, and a
 maximum hold of 240 minutes closes any trade that has simply taken too
 long. A portfolio-level drawdown guard watches equity against its running
 peak; if equity falls more than 12% from that peak, the bot stops opening
